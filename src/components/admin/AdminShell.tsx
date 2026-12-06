@@ -8,6 +8,7 @@ import { buildReminders } from "@/lib/selectors";
 import { DEMO_PASSWORD, useData, useHydrated, useSession } from "@/lib/store";
 import { Button, withMinDelay } from "@/components/ui/Button";
 import { Icon, type IconName } from "@/components/ui/Icon";
+import { Img } from "@/components/ui/Img";
 import { Drawer } from "@/components/ui/Overlay";
 
 const NAV: { href: string; label: string; icon: IconName; badge?: "orders" | "reminders" }[] = [
@@ -118,21 +119,43 @@ function Login() {
     setErr(!ok);
   };
   return (
-    <div className="grid min-h-dvh place-items-center bg-[radial-gradient(circle_at_30%_20%,#fffdf9,#f6f2ec_60%)] px-4">
-      <form onSubmit={submit} noValidate className="card-panel grid w-full max-w-[420px] gap-5 rounded-3xl p-8 shadow-[0_30px_70px_rgba(35,25,20,.1)]">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/images/brand/monogram.png" alt="" className="w-16 justify-self-center" />
-        <div className="text-center"><h1 className="text-[34px]">Panel administrativo</h1><p className="mt-1 text-muted">Pedidos, inventario, clientes y ganancias.</p></div>
-        <div><label htmlFor="lg-u" className="label">Correo</label><input id="lg-u" className="input" type="email" autoComplete="username" defaultValue="admin@elclosetdecata.com" /></div>
-        <div>
-          <label htmlFor="lg-p" className="label">Contraseña</label>
-          <input id="lg-p" className="input" type="password" autoComplete="current-password" value={pass} aria-invalid={err} onChange={(e) => { setPass(e.target.value); setErr(false); }} />
-          {err && <p className="mt-1.5 text-[13px] text-warn">Contraseña incorrecta.</p>}
+    <div className="min-h-dvh bg-[radial-gradient(circle_at_30%_20%,#fffdf9,#f6f2ec_60%)] lg:grid lg:grid-cols-[1.05fr_1fr]">
+      {/* Brand side: photo of the store's models */}
+      <aside className="relative h-[44dvh] min-h-[300px] overflow-hidden rounded-b-[36px] lg:sticky lg:top-0 lg:h-dvh lg:rounded-none">
+        <Img src="/images/products/aurora-mint-2.webp" alt="Modelo de El Closet de Cata con el Vestido Aurora" priority className="absolute inset-0" imgClassName="object-[50%_6%] lg:object-[50%_22%]" />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(27,20,16,.15)_0%,rgba(27,20,16,0)_35%,rgba(27,20,16,.72)_100%)]" />
+        <div className="absolute inset-x-0 top-0 flex items-center gap-3 p-5 text-white lg:p-10">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/images/brand/monogram.png" alt="" className="w-9 brightness-0 invert lg:w-11" />
+          <span className="font-serif text-[19px] tracking-[0.06em] lg:text-[22px]">El Closet de Cata</span>
         </div>
-        <Button type="submit" loading={loading} className="w-full">Ingresar</Button>
-        <p className="sample text-center">Demo: la contraseña es {DEMO_PASSWORD}</p>
-        <Link href="/" className="justify-self-center text-[14px] text-muted underline underline-offset-4">← Volver a la tienda</Link>
-      </form>
+        <div className="absolute inset-x-0 bottom-0 p-6 pb-14 text-white lg:p-12">
+          <p className="text-[11px] uppercase tracking-[0.3em] text-[#e3cfb9]">Tu clóset moderno</p>
+          <h2 className="mt-2 max-w-[440px] font-serif text-[32px] leading-[1.05] lg:text-[48px]">Todo tu negocio, <em className="text-[#e3cfb9]">en un solo lugar</em></h2>
+          <div className="mt-6 hidden gap-3 lg:flex">
+            {["/images/products/noir-1-sm.webp", "/images/products/body-1-sm.webp", "/images/products/palazzo-1-sm.webp"].map((src) => (
+              <Img key={src} src={src} alt="" className="h-[92px] w-[68px] rounded-t-full rounded-b-lg ring-2 ring-white/70" />
+            ))}
+          </div>
+        </div>
+      </aside>
+
+      <div className="relative z-10 -mt-10 grid place-items-center px-4 pb-10 lg:mt-0 lg:px-10">
+        <form onSubmit={submit} noValidate className="card-panel grid w-full max-w-[420px] gap-5 rounded-3xl p-7 shadow-[0_30px_70px_rgba(35,25,20,.1)] sm:p-8 lg:shadow-none lg:border-0 lg:bg-transparent">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/images/brand/monogram.png" alt="" className="hidden w-14 justify-self-center lg:block" />
+          <div className="text-center"><p className="text-[11px] uppercase tracking-[0.28em] text-bronze">Bienvenida de nuevo</p><h1 className="mt-1 text-[32px] sm:text-[34px]">Panel administrativo</h1><p className="mt-1 text-muted">Pedidos, inventario, clientes y ganancias.</p></div>
+          <div><label htmlFor="lg-u" className="label">Correo</label><input id="lg-u" className="input" type="email" autoComplete="username" defaultValue="admin@elclosetdecata.com" /></div>
+          <div>
+            <label htmlFor="lg-p" className="label">Contraseña</label>
+            <input id="lg-p" className="input" type="password" autoComplete="current-password" value={pass} aria-invalid={err} onChange={(e) => { setPass(e.target.value); setErr(false); }} />
+            {err && <p className="mt-1.5 text-[13px] text-warn">Contraseña incorrecta.</p>}
+          </div>
+          <Button type="submit" loading={loading} className="w-full">Ingresar</Button>
+          <p className="sample text-center">Demo: la contraseña es {DEMO_PASSWORD}</p>
+          <Link href="/" className="justify-self-center text-[14px] text-muted underline underline-offset-4">← Volver a la tienda</Link>
+        </form>
+      </div>
     </div>
   );
 }
